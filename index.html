@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_top">
+<title>Auditoría de competencias 2026 · Properfy</title>
+<style>
+:root{--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--bg:#f8fafc;--ac:#0d9488;--ac2:#ccfbf1;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px}
+header{background:var(--ink);color:#fff;padding:28px 20px 22px}
+header .in{max-width:880px;margin:0 auto}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;font-weight:600}
+h1{margin:6px 0 6px;font-size:26px;line-height:1.2}
+header p{margin:0;color:#cbd5e1}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .in{max-width:880px;margin:0 auto;display:flex;gap:4px;padding:8px 12px}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--mut)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button.ok::after{content:" ✓";color:var(--ac)}
+nav button.on.ok::after{color:#5eead4}
+main{max-width:880px;margin:0 auto;padding:18px 14px 120px}
+section{display:none}
+section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+h2{font-size:21px;margin:0 0 2px}
+.time{color:var(--mut);font-size:14px;margin:0 0 14px}
+h3{font-size:17px;margin:18px 0 8px}
+.muted{color:var(--mut)}
+.small{font-size:14px}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px}
+.q{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qi{border:1px solid var(--line);border-radius:12px;padding:12px}
+.qi b{color:var(--ac)}
+.bar{display:grid;grid-template-columns:210px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar .t{background:#f1f5f9;border-radius:6px;height:12px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ac)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:8px 0 0 18px;padding:0;columns:2;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.sc{display:inline-flex;gap:4px}
+.sc button{width:36px;height:36px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--mut)}
+.sc button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ev{font-weight:700;text-align:center;min-width:44px}
+.pos{color:var(--ac)} .neg{color:#dc2626}
+.case{border-left:4px solid var(--ac);padding-left:14px;margin:22px 0}
+.quote{background:var(--bg);border-radius:10px;padding:10px 14px;font-style:italic;margin:8px 0}
+.scen{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.tag{display:inline-block;background:var(--ac2);color:#115e59;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.dist{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dist .ctl{display:flex;align-items:center;gap:8px}
+.dist .ctl button{width:38px;height:38px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:20px;cursor:pointer}
+.dist .ctl button:disabled{opacity:.35;cursor:default}
+.dist .ctl span{min-width:48px;text-align:center;font-weight:700}
+.dist .mini{grid-column:1/3;height:6px;background:#f1f5f9;border-radius:4px;overflow:hidden}
+.dist .mini i{display:block;height:100%;background:var(--ac)}
+.rest{position:sticky;top:52px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin:10px 0;z-index:3}
+.rest b{font-size:22px;white-space:nowrap}.rest span{padding-right:10px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+.btn.ac{background:var(--ac)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.dx{font-size:13px;border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}
+.d0{background:#fee2e2;color:#991b1b}.d1{background:#ffedd5;color:#9a3412}.d2{background:#fef9c3;color:#854d0e}.d3{background:#dcfce7;color:#166534}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:6}
+.foot .in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#st{font-size:14px;color:var(--mut)}
+#st.ok{color:var(--ac)} #st.err{color:#dc2626}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:14px}
+.done{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px;margin-top:14px;display:none}
+@media (max-width:640px){#tEvol tr:first-child{display:none}#tEvol tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}#tEvol td{display:block;border:0;padding:3px 0}#tEvol td:first-child{font-weight:700}#tEvol td:nth-child(2)::before{content:"Inicio de 2026";display:block;font-size:12px;color:var(--mut)}#tEvol td:nth-child(3)::before{content:"Hoy";display:block;font-size:12px;color:var(--mut)}#tEvol td.ev{text-align:left}#tEvol td.ev::before{content:"Evolución: ";font-weight:400;color:var(--mut);font-size:13px}main{padding-left:10px;padding-right:10px}.card{padding:16px 14px}}
+@media (max-width:640px){.q{grid-template-columns:1fr 1fr}.bar{grid-template-columns:130px 1fr 40px}details ul{columns:1}.sc button{width:32px;height:34px}h1{font-size:22px}.hide-m{display:none}}
+</style></head>
+<body>
+<header><div class="in">
+<div class="kick">Entrenamiento Properfy · 22/12/2026 · 9 a 11 h</div>
+<h1>Auditoría de competencias profesionales 2026</h1>
+<p>Evaluar cuánto crecimos y definir qué necesitamos entrenar en 2027.</p>
+</div></header>
+<nav><div class="in" id="tabs"></div></nav>
+<main>
+
+<section data-t="Inicio">
+<div class="card">
+<h2>Antes de empezar</h2>
+<p class="muted">Participar de un entrenamiento, comprender un concepto, desarrollar una habilidad e incorporarla a la actividad son cuatro cosas diferentes. Hoy evaluamos cuánto avanzamos en cada una. La planificación 2027 va a surgir también de los resultados de esta evaluación colectiva.</p>
+<label class="f" for="nombre">Nombre y apellido</label>
+<input type="text" id="nombre" autocomplete="name" placeholder="Ej.: María Pérez">
+<label class="f" for="exp">Experiencia en la actividad inmobiliaria</label>
+<select id="exp"><option value="">Elegí una opción</option><option>Menos de 1 año</option><option>Entre 1 y 3 años</option><option>Más de 3 años</option></select>
+<p class="note" style="margin-top:16px">Todo lo que completes se guarda solo, en este dispositivo y en la planilla del entrenador. Podés avanzar bloque por bloque al ritmo de la clase. Si cerrás la página, al volver a abrir el link en el mismo dispositivo vas a encontrar tus respuestas.</p>
+<div class="nav2"><span></span><button class="btn" data-go="1">Empezar →</button></div>
+</div>
+</section>
+
+<section data-t="1 · 2026">
+<div class="card">
+<h2>Bloque 1 — Todo lo que entrenamos en 2026</h2>
+<p class="time">09:00 a 09:15 · 15 minutos</p>
+<div class="stats"><div class="stat"><b>48</b><span class="small muted">sesiones, incluyendo hoy</span></div><div class="stat"><b>96 h</b><span class="small muted">de entrenamiento anual</span></div><div class="stat"><b>9</b><span class="small muted">áreas de competencias</span></div></div>
+<h3>Evolución del programa anual</h3>
+<div class="q">
+<div class="qi"><b>Q1 · 20 h</b><div><strong>Activación del agente</strong></div><div class="small muted">Hábitos, prospección, organización y preparación comercial.</div></div>
+<div class="qi"><b>Q2 · 26 h</b><div><strong>Desarrollo comercial</strong></div><div class="small muted">Captación, tasaciones, negociación, referidos y visitas.</div></div>
+<div class="qi"><b>Q3 · 26 h</b><div><strong>Perfeccionamiento de procesos</strong></div><div class="small muted">Seguimiento, precios, representación y comunicación de valor.</div></div>
+<div class="qi"><b>Q4 · 24 h</b><div><strong>Madurez del negocio</strong></div><div class="small muted">Criterio inmobiliario, cierres, conversión y planificación.</div></div>
+</div>
+<h3>Distribución de entrenamientos por área</h3>
+<div id="bars"></div>
+<p class="small muted">Distribución reconstruida hasta el 15/12. Carga horaria asignada según el área predominante de cada sesión.</p>
+<h3>Mapa de competencias trabajadas</h3>
+<div id="mapa"></div>
+<div class="nav2"><button class="btn sec" data-go="0">← Atrás</button><button class="btn" data-go="2">Siguiente →</button></div>
+</div>
+</section>
+
+<section data-t="2 · Evolución">
+<div class="card">
+<h2>Bloque 2 — ¿Cuánto evolucioné?</h2>
+<p class="time">09:15 a 09:30 · 15 minutos · Ejercicio 1. Test de evolución profesional</p>
+<p>Evaluate en dos momentos: tu dominio <strong>al comenzar 2026</strong> (o al incorporarte a la actividad) y tu dominio <strong>hoy</strong>.</p>
+<table class="small"><tr><th>Nivel</th><th>Dominio de la competencia</th></tr>
+<tr><td><b>0</b></td><td>No sabía cómo realizarlo.</td></tr><tr><td><b>1</b></td><td>Conozco los conceptos básicos.</td></tr><tr><td><b>2</b></td><td>Puedo hacerlo con ayuda.</td></tr><tr><td><b>3</b></td><td>Puedo hacerlo de manera autónoma.</td></tr><tr><td><b>4</b></td><td>Lo ejecuto correctamente y de forma consistente.</td></tr></table>
+<h3>Mi evolución profesional 2026</h3>
+<table id="tEvol"><tr><th>Competencia</th><th>Inicio</th><th>Hoy</th><th>Evol.</th></tr></table>
+<h3>Reflexión</h3>
+<p class="small muted">Las mejoras tienen que estar respaldadas por ejemplos concretos de tu actividad.</p>
+<div id="b2q"></div>
+<div class="nav2"><button class="btn sec" data-go="1">← Atrás</button><button class="btn" data-go="3">Siguiente →</button></div>
+</div>
+</section>
+
+<section data-t="3 · Casos">
+<div class="card">
+<h2>Bloque 3 — ¿Cuánto de lo entrenado domino realmente?</h2>
+<p class="time">09:30 a 09:55 · 25 minutos · Ejercicio 2. Test individual de conocimientos aplicados</p>
+<p class="note">Respondé de manera individual, sin consultar materiales ni intercambiar respuestas con tus compañeros.</p>
+<div id="casos"></div>
+<div class="nav2"><button class="btn sec" data-go="2">← Atrás</button><button class="btn" data-go="4">Siguiente →</button></div>
+</div>
+</section>
+
+<section data-t="4 · Práctica">
+<div class="card">
+<h2>Bloque 4 — Test de desempeño profesional</h2>
+<p class="time">09:55 a 10:31 · 36 minutos · Ejercicio 3. Demostrar las competencias</p>
+<p>Se forman tríos, combinando agentes nuevos y experimentados. Cada integrante pasa por los roles de <strong>agente, cliente y evaluador</strong>. Cada rotación dura 12 minutos: tres minutos por escenario y tres minutos finales para completar la evaluación y compartir feedback.</p>
+<div id="escenarios"></div>
+<h3>Escala de evaluación práctica</h3>
+<table class="small"><tr><td><b>0</b></td><td>No demuestra la competencia.</td></tr><tr><td><b>1</b></td><td>Presenta dificultades importantes.</td></tr><tr><td><b>2</b></td><td>La demuestra parcialmente.</td></tr><tr><td><b>3</b></td><td>La ejecuta correctamente.</td></tr><tr><td><b>4</b></td><td>Demuestra solidez, criterio y autonomía.</td></tr></table>
+<h3>Mis puntajes prácticos</h3>
+<p class="small muted">Cuando te toque el rol de agente, cargá acá los puntajes que te asignó tu evaluador en cada competencia.</p>
+<label class="f" for="evaluador">¿Quién te evaluó?</label>
+<input type="text" id="evaluador" placeholder="Nombre de tu evaluador">
+<table id="tPrac" style="margin-top:10px"><tr><th>Competencia</th><th class="hide-m">Escenario</th><th>Puntaje práctico</th></tr></table>
+<div class="nav2"><button class="btn sec" data-go="3">← Atrás</button><button class="btn" data-go="5">Siguiente →</button></div>
+</div>
+</section>
+
+<section data-t="5 · Diagnóstico">
+<div class="card">
+<h2>Bloque 5 — Consolidación del diagnóstico</h2>
+<p class="time">10:31 a 10:43 · 12 minutos · Ejercicio 4. Mi perfil profesional actual</p>
+<p>Se corrige el test de conocimientos. Cargá tu puntaje de conocimiento (0 a 4) por área. El puntaje práctico viene del Bloque 4. La nota final se compone de <strong>40 % conocimientos aplicados</strong> y <strong>60 % desempeño práctico</strong>.</p>
+<table id="tDiag"><tr><th>Área</th><th>Conocimiento</th><th class="hide-m">Práctica</th><th>Nota /10</th><th class="hide-m">Diagnóstico</th></tr></table>
+<p id="notaProm" class="small" style="margin-top:10px"></p>
+<h3>Interpretación</h3>
+<table class="small"><tr><td><span class="dx d0">0 a 3,9</span></td><td>Necesita desarrollar la competencia.</td></tr><tr><td><span class="dx d1">4 a 6,9</span></td><td>Necesita fortalecerla mediante entrenamiento.</td></tr><tr><td><span class="dx d2">7 a 8,9</span></td><td>Buen dominio, con oportunidades de perfeccionamiento.</td></tr><tr><td><span class="dx d3">9 a 10</span></td><td>Dominio demostrado durante la evaluación.</td></tr></table>
+<p class="small muted">El objetivo no es comparar quién es mejor que quién, sino identificar qué necesita cada uno para mejorar su desempeño.</p>
+<div class="nav2"><button class="btn sec" data-go="4">← Atrás</button><button class="btn" data-go="6">Siguiente →</button></div>
+</div>
+</section>
+
+<section data-t="6 · 2027">
+<div class="card">
+<h2>Bloque 6 — Diseñemos los entrenamientos de 2027</h2>
+<p class="time">10:43 a 11:00 · 17 minutos · Ejercicio 5. La distribución del entrenamiento anual</p>
+<p>Imaginá que sos responsable de planificar todo el programa anual de Properfy para 2027. Disponés de <strong>100 unidades de tiempo</strong> para distribuir entre las áreas. Considerá lo trabajado en 2026, tu evolución, los resultados de hoy, las habilidades que necesitás para tus objetivos y el impacto de cada competencia en tu negocio.</p>
+<div class="rest"><span>Tiempo disponible para distribuir</span><b id="resto">100 %</b></div>
+<div id="dist"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="small muted">Distribuí el 100 % en incrementos de 5 puntos.</span><button class="btn sec" id="reset">Reiniciar</button></div>
+<h3>Cierre</h3>
+<div id="cierre"></div>
+<p class="note">📌 Crecer profesionalmente exige reconocer tanto lo que mejoramos como todo lo que todavía necesitamos aprender.</p>
+<div class="nav2"><button class="btn sec" data-go="5">← Atrás</button><button class="btn ac" id="fin">Finalizar y enviar</button></div>
+<div class="done" id="done"><strong>¡Listo! Tus respuestas quedaron registradas.</strong><br><span class="small">Si necesitás corregir algo, podés modificarlo: se vuelve a guardar solo.</span></div>
+<p id="faltan" class="small" style="color:var(--warn)"></p>
+</div>
+</section>
+
+</main>
+<div class="foot"><div class="in"><span id="st">Escribí tu nombre para empezar a guardar.</span><button class="btn sec" id="saveNow" style="padding:8px 14px">Guardar ahora</button></div></div>
+
+<script>
+var API="https://script.google.com/macros/s/AKfycbxCzMjGw3OX2_fZjjJPrrz9kNudPGs7TKljQgAtBX3XNE3r572eojQnWIyMsHT0JJCs/exec";
+var AREAS=["Prospección","Calificación y captación","Tasaciones","Comercialización","Compradores","Negociación","Comunicación y marca personal","Productividad y gestión","Mentalidad y criterio"];
+var AREAS_DIST=["Prospección","Calificación y captación","Tasaciones y pricing","Comercialización","Compradores","Negociación y cierre","Comunicación y marca personal","Productividad y gestión","Mentalidad y criterio","Nuevas temáticas"];
+var HORAS=[["Productividad y gestión del negocio",18],["Tasaciones y estrategias de precio",14],["Prospección y generación de oportunidades",12],["Mentalidad, cultura y criterio profesional",10],["Calificación y captación",8],["Comunicación y marca personal",8],["Representación de compradores",6],["Negociación y cierre",6],["Comercialización y gestión de cartera",4],["Temáticas pendientes de clasificación",8]];
+var MAPA=[
+["1. Prospección",["Prospección relacional","Gestión de base de relaciones","Pedido de referidos","Generación de conversaciones","Detección de oportunidades ocultas","Networking y alianzas","Sistemas recurrentes de prospección"]],
+["2. Calificación y captación",["NURC","Entrevista al propietario","Selección de clientes","Pitch de captación","Defensa del servicio","Exclusividad y honorarios","Cierre de captación"]],
+["3. Tasaciones y estrategias de precio",["Carpeta de pretasación","Análisis comparativo de mercado","Ponderación y homogeneización","Interpretación de rangos","Semáforo de precios","Estrategias de publicación","Presentación de tasaciones","Ajustes de precio"]],
+["4. Comercialización",["Acciones comerciales offline","Promoción inmobiliaria","Gestión de cartera activa","Propiedades estancadas","Poscaptación","Rendición de cuentas al propietario"]],
+["5. Representación de compradores",["Precalificación","Coordinación de visitas","Presentación de propiedades","Transformación de características en beneficios","Manejo de objeciones","Cierre y seguimiento de visitas"]],
+["6. Negociación y cierre",["Posiciones e intereses","Detección de la verdadera objeción","Preguntas y argumentación","Gestión emocional","Gestión de ofertas","Desbloqueo de operaciones","Obtención de compromisos"]],
+["7. Comunicación y marca personal",["Presentación profesional","Pitch personal","Lenguaje inmobiliario","Comunicación de valor","Adaptación del discurso","Expresión oral","Posicionamiento como referente inmobiliario"]],
+["8. Productividad y gestión del negocio",["Gestión del tiempo y la energía","Planificación de agenda","Ritmos comerciales","CRM","Estrategias de seguimiento","Método de las 3C","Embudos comerciales","Tasas de conversión","Proyección de resultados","Diagnóstico de performance"]],
+["9. Mentalidad, cultura y criterio profesional",["Mentalidad de crecimiento","Gestión del miedo","Construcción de hábitos","Perseverancia","Autogestión","Criterio inmobiliario","Ética y estándares profesionales"]]];
+var B2Q=["¿En qué tres competencias experimentaste la mayor evolución?","¿Qué situación real de este año demuestra que efectivamente mejoraste?","¿Qué aprendiste durante los entrenamientos que todavía no estás aplicando?","¿En qué área seguís necesitando ayuda para desempeñarte correctamente?"];
+var CASOS=[
+["Caso 1 — Prospección","Un conocido te comenta:","«Mi madre ya está teniendo dificultades para mantener la casa. Con mis hermanos estamos viendo qué hacemos».",["¿Qué dos preguntas harías para profundizar?","¿Qué próximo paso intentarías conseguir?"]],
+["Caso 2 — Captación","Un propietario quiere vender su inmueble, pretende un precio considerablemente superior al de mercado y no está dispuesto a trabajar en exclusiva.","",["¿Qué información necesitás obtener antes de decidir si vas a representarlo?","¿Cómo abordarías sus condiciones?"]],
+["Caso 3 — Tasaciones","Los comparables ajustados de una propiedad arrojan los siguientes valores homologados: <table class='small' style='max-width:320px;margin:8px 0'><tr><th>Competidor</th><th>Valor homologado</th></tr><tr><td>1</td><td>USD 190.000</td></tr><tr><td>2</td><td>USD 195.000</td></tr><tr><td>3</td><td>USD 198.000</td></tr><tr><td>4</td><td>USD 202.000</td></tr><tr><td>5</td><td>USD 205.000</td></tr><tr><td>6</td><td>USD 220.000</td></tr></table>El propietario pretende publicar en <strong>USD 240.000</strong>.","",["¿Qué rango de mercado identificarías a partir de estos valores y qué investigarías antes de fijarlo?","¿Qué estrategia de precio le propondrías?"]],
+["Caso 4 — Comercialización","Una propiedad lleva 75 días publicada. Recibió 12 consultas, dos visitas y ninguna oferta.","",["¿Qué información adicional necesitarías para diagnosticar la situación?","¿Qué acciones concretas propondrías para mejorar su desempeño?"]],
+["Caso 5 — Compradores","Un interesado te escribe manifestando que quiere visitar mañana un apartamento que tenés en cartera.","",["¿Qué información necesitás obtener antes de coordinar la visita?","¿Qué deberías conseguir antes de finalizarla?"]],
+["Caso 6 — Negociación","Una propiedad está publicada en USD 189.000. El propietario recibe una oferta de USD 175.000 y dice:","«Por esa plata prefiero quedármela».",["¿Qué preguntarías antes de argumentar?","¿Cómo intentarías acercar las posiciones sin presionar al cliente?"]],
+["Caso 7 — Comunicación profesional","Un conocido te pregunta:","«¿Por qué debería contratar una inmobiliaria para vender mi casa si puedo publicarla yo mismo?».",["¿Cómo responderías?","¿Qué beneficio concreto le explicarías sin recurrir a frases genéricas?"]],
+["Caso 8 — Gestión del negocio","Un agente quiere alcanzar seis ventas durante el próximo año. Su tasa de conversión histórica indica que concreta una venta cada dos captaciones y una captación cada cuatro tasaciones.","",["¿Cuántas captaciones y tasaciones necesita?","¿Qué información adicional necesita para establecer su ritmo semanal de prospección?"]],
+["Caso 9 — Mentalidad y hábitos","Durante tres semanas pediste referidos a seis contactos y no recibiste ninguna oportunidad.","",["¿Qué conclusiones podés extraer realmente?","¿Qué harías para evaluar y mejorar la estrategia antes de descartarla?"]]];
+var ESC=[
+["Escenario A — El propietario que todavía no decidió","Prospección, captación y comunicación","Un conocido recibió un apartamento por herencia junto a su hermana. No han decidido qué hacer con él. Cree que pueden venderlo por su cuenta y no entiende qué valor podría aportar un asesor inmobiliario.","El agente deberá establecer una conversación profesional, investigar la situación, transmitir valor y conseguir un próximo paso.",[["Prospección","Detecta la oportunidad y la profundiza sin presionar."],["Captación","Investiga la motivación y propone un próximo paso pertinente."],["Comunicación","Explica el valor del servicio de forma clara y concreta."]]],
+["Escenario B — La propiedad que no se vende","Tasaciones, comercialización y negociación","Una propiedad está publicada hace 90 días en USD 230.000. Los datos actualizados muestran un rango razonable de USD 195.000 a 210.000. Recientemente recibió una oferta de USD 200.000. El propietario manifiesta: «Si no se vendió es porque ustedes no la están trabajando lo suficiente. Yo no voy a bajar el precio».","El agente deberá explicar la situación y conducir al propietario hacia una decisión comercial fundamentada.",[["Tasaciones","Fundamenta su recomendación utilizando datos."],["Comercialización","Interpreta la situación y propone acciones."],["Negociación","Investiga la resistencia y conduce hacia un acuerdo."]]],
+["Escenario C — Una oportunidad sin seguimiento","Compradores, productividad y mentalidad","Un comprador visitó tres propiedades. Le interesó una, pero todavía no confirmó la financiación. El agente prometió contactarlo hace una semana y no lo hizo. Tampoco registró el próximo paso en el CRM. Está empezando a pensar que el comprador le está haciendo perder el tiempo.","El agente deberá simular ese recontacto y definir cómo gestionará la oportunidad.",[["Compradores","Profundiza en su necesidad y capacidad de compra."],["Productividad","Establece una acción, una fecha y un registro."],["Mentalidad","Asume responsabilidad sin prejuzgar al cliente."]]]];
+var ESC_AREA=["A","A","B","B","C","B","A","C","C"];
+var CIERRE=["¿Por qué destinaste más tiempo a determinadas áreas?","¿Qué competencias específicas necesitás trabajar dentro de ellas?","¿Qué entrenamiento de 2026 repetirías, pero con un mayor nivel de dificultad?","¿Qué temática nueva debería incorporarse en 2027?","¿En qué competencia podrías aportar conocimiento y experiencia para ayudar a otros agentes?"];
+
+var KEY="properfy_auditoria_2026_v1";
+function nueva(){return {id:"A"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nombre:"",experiencia:"",ini:fill(9,null),hoy:fill(9,null),b2:fill(4,""),casos:fill(18,""),evaluador:"",conoc:fill(9,null),prac:fill(9,null),dist:fill(10,0),cierre:fill(5,""),finalizado:false,paso:0};}
+function fill(n,v){var a=[];for(var i=0;i<n;i++)a.push(v);return a;}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||nueva();}catch(e){S=nueva();}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+
+/* --- navegación --- */
+var secs=document.querySelectorAll("section");
+function tabs(){var nv=document.querySelector("nav"),sl=nv.scrollLeft;var h="";for(var i=0;i<secs.length;i++)h+="<button data-go='"+i+"' class='"+(i===S.paso?"on ":"")+(completo(i)?"ok":"")+"'>"+secs[i].getAttribute("data-t")+"</button>";$("tabs").innerHTML=h;nv.scrollLeft=sl;var on=$("tabs").querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
+function ir(i){S.paso=i;for(var k=0;k<secs.length;k++)secs[k].classList.toggle("on",k===i);tabs();local();window.scrollTo(0,0);}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){ir(Number(b.getAttribute("data-go")));}});
+function lleno(v){return v!==null&&v!==undefined&&String(v).trim()!=="";}
+function completo(i){
+ if(i===0)return lleno(S.nombre)&&lleno(S.experiencia);
+ if(i===1)return true;
+ if(i===2)return S.ini.every(lleno)&&S.hoy.every(lleno)&&S.b2.every(lleno);
+ if(i===3)return S.casos.every(lleno);
+ if(i===4)return S.prac.every(lleno);
+ if(i===5)return S.conoc.every(lleno);
+ if(i===6)return suma()===100&&S.cierre.every(lleno);
+ return false;}
+
+/* --- escala 0-4 --- */
+function escala(campo,i){var h="<div class='sc' data-c='"+campo+"' data-i='"+i+"'>";for(var v=0;v<=4;v++)h+="<button type='button' data-v='"+v+"' class='"+(S[campo][i]===v?"on":"")+"' aria-label='"+v+"'>"+v+"</button>";return h+"</div>";}
+document.addEventListener("click",function(e){var b=e.target.closest(".sc button");if(!b)return;var w=b.parentNode,c=w.getAttribute("data-c"),i=Number(w.getAttribute("data-i")),v=Number(b.getAttribute("data-v"));S[c][i]=(S[c][i]===v?null:v);var all=document.querySelectorAll(".sc[data-c='"+c+"'][data-i='"+i+"'] button");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",S[c][i]===Number(all[k].getAttribute("data-v")));calc();cambio();});
+
+/* --- textos --- */
+function area(campo,i,preg,ph){return "<label class='f'>"+preg+"</label><textarea data-c='"+campo+"' data-i='"+i+"' placeholder='"+(ph||"Tu respuesta")+"'>"+esc(S[campo][i])+"</textarea>";}
+document.addEventListener("input",function(e){var t=e.target;if(t.matches("textarea[data-c]")){S[t.getAttribute("data-c")][Number(t.getAttribute("data-i"))]=t.value;cambio();}
+ if(t.id==="nombre"){S.nombre=t.value;cambio();}
+ if(t.id==="evaluador"){S.evaluador=t.value;cambio();}});
+document.addEventListener("change",function(e){if(e.target.id==="exp"){S.experiencia=e.target.value;cambio();}});
+
+/* --- render --- */
+function render(){
+ $("nombre").value=S.nombre;$("exp").value=S.experiencia;$("evaluador").value=S.evaluador;
+ var h="";HORAS.forEach(function(x){h+="<div class='bar'><span>"+x[0]+"</span><div class='t'><i style='width:"+(x[1]/18*100)+"%'></i></div><b>"+x[1]+" h</b></div>";});$("bars").innerHTML=h;
+ h="";MAPA.forEach(function(m){h+="<details><summary>"+m[0]+"</summary><ul>"+m[1].map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>";});$("mapa").innerHTML=h;
+ h="<tr><th>Competencia</th><th>Inicio</th><th>Hoy</th><th>Evol.</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td>"+escala("ini",i)+"</td><td>"+escala("hoy",i)+"</td><td class='ev' id='ev"+i+"'>–</td></tr>";});$("tEvol").innerHTML=h;
+ $("b2q").innerHTML=B2Q.map(function(q,i){return area("b2",i,(i+1)+". "+q);}).join("");
+ $("casos").innerHTML=CASOS.map(function(c,i){return "<div class='case'><h3>"+c[0]+"</h3><div>"+c[1]+"</div>"+(c[2]?"<div class='quote'>"+c[2]+"</div>":"")+area("casos",i*2,c[3][0])+area("casos",i*2+1,c[3][1])+"</div>";}).join("");
+ $("escenarios").innerHTML=ESC.map(function(s){return "<div class='scen'><h3 style='margin-top:0'>"+s[0]+"</h3><span class='tag'>"+s[1]+"</span><p>"+s[2]+"</p><p><strong>"+s[3]+"</strong></p><table class='small'><tr><th>Competencia</th><th>¿Qué se evaluará?</th></tr>"+s[4].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("")+"</table></div>";}).join("");
+ h="<tr><th>Competencia</th><th class='hide-m'>Escenario</th><th>Puntaje práctico</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td class='hide-m'>"+ESC_AREA[i]+"</td><td>"+escala("prac",i)+"</td></tr>";});$("tPrac").innerHTML=h;
+ h="<tr><th>Área</th><th>Conocimiento</th><th class='hide-m'>Práctica</th><th>Nota /10</th><th class='hide-m'>Diagnóstico</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td>"+escala("conoc",i)+"</td><td class='hide-m ev' id='pr"+i+"'>–</td><td class='ev' id='nt"+i+"'>–</td><td class='hide-m' id='dg"+i+"'></td></tr>";});$("tDiag").innerHTML=h;
+ $("cierre").innerHTML=CIERRE.map(function(q,i){return area("cierre",i,(i+1)+". "+q);}).join("");
+ renderDist();calc();
+ if(S.finalizado)$("done").style.display="block";
+ ir(S.paso||0);
+}
+function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",");}
+function nota(i){return (S.conoc[i]==null||S.prac[i]==null)?null:Math.round((S.conoc[i]*0.4+S.prac[i]*0.6)*25)/10;}
+function dx(n){if(n==null)return "";if(n<4)return "<span class='dx d0'>Desarrollar</span>";if(n<7)return "<span class='dx d1'>Fortalecer</span>";if(n<9)return "<span class='dx d2'>Buen dominio</span>";return "<span class='dx d3'>Dominio</span>";}
+function calc(){var tot=0,n=0;
+ for(var i=0;i<9;i++){var e=$("ev"+i);if(S.ini[i]==null||S.hoy[i]==null){e.textContent="–";e.className="ev";}else{var d=S.hoy[i]-S.ini[i];e.textContent=(d>0?"+":"")+d;e.className="ev "+(d>0?"pos":(d<0?"neg":""));}
+  $("pr"+i).textContent=S.prac[i]==null?"–":S.prac[i];var nt=nota(i);$("nt"+i).textContent=nt==null?"–":fmt(nt);$("dg"+i).innerHTML=dx(nt);if(nt!=null){tot+=nt;n++;}}
+ $("notaProm").innerHTML=n?"Nota promedio: <strong>"+fmt(tot/n)+" / 10</strong> ("+n+" de 9 áreas completas)":"";}
+
+/* --- distribución --- */
+function suma(){return S.dist.reduce(function(s,x){return s+(Number(x)||0);},0);}
+function renderDist(){var r=100-suma();$("resto").textContent=r+" %";
+ $("dist").innerHTML=AREAS_DIST.map(function(a,i){return "<div class='dist'><span>"+a+"</span><div class='ctl'><button type='button' data-d='"+i+"' data-s='-5' "+(S.dist[i]<=0?"disabled":"")+" aria-label='Restar 5'>−</button><span>"+S.dist[i]+" %</span><button type='button' data-d='"+i+"' data-s='5' "+(r<5?"disabled":"")+" aria-label='Sumar 5'>+</button></div><div class='mini'><i style='width:"+S.dist[i]+"%'></i></div></div>";}).join("");}
+document.addEventListener("click",function(e){var b=e.target.closest("button[data-d]");if(!b)return;var i=Number(b.getAttribute("data-d")),s=Number(b.getAttribute("data-s"));var nv=S.dist[i]+s;if(nv<0||suma()+s>100)return;S.dist[i]=nv;renderDist();cambio();});
+$("reset").onclick=function(){S.dist=fill(10,0);renderDist();cambio();};
+
+/* --- guardado --- */
+var timer=null,enviando=false,pendiente=false;
+function estado(t,c){var s=$("st");s.textContent=t;s.className=c||"";}
+function cambio(){local();tabs();if(!lleno(S.nombre)){estado("Escribí tu nombre para empezar a guardar.");return;}estado("Cambios sin guardar…");clearTimeout(timer);timer=setTimeout(enviar,2500);}
+function enviar(){clearTimeout(timer);if(!lleno(S.nombre)){estado("Escribí tu nombre (bloque Inicio) para guardar.","err");ir(0);return;}
+ if(enviando){pendiente=true;return;}enviando=true;estado("Guardando…");
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(S)})
+ .then(function(r){return r.json();})
+ .then(function(r){enviando=false;if(!r||!r.ok){fallo(r&&r.error);return;}estado("Guardado en la planilla ✓ "+r.hora,"ok");if(pendiente){pendiente=false;enviar();}})
+ .catch(function(err){enviando=false;fallo(err&&err.message);});}
+function fallo(m){estado("No se pudo guardar ("+(m||"sin conexión")+"). Reintentando…","err");setTimeout(enviar,6000);}
+$("saveNow").onclick=enviar;
+$("fin").onclick=function(){var falt=[];for(var i=0;i<secs.length;i++)if(!completo(i))falt.push(secs[i].getAttribute("data-t"));
+ if(falt.length&&!confirm("Te faltan completar: "+falt.join(", ")+". ¿Querés enviar igual?")){$("faltan").textContent="Pendiente: "+falt.join(" · ");return;}
+ $("faltan").textContent="";S.finalizado=true;$("done").style.display="block";local();enviar();};
+render();
+if(lleno(S.nombre))estado("Tus respuestas están recuperadas en este dispositivo.");
+</script>
+</body></html>
