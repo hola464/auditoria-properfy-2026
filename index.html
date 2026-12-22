@@ -48,6 +48,8 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .sc button{width:36px;height:36px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--mut)}
 .sc button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .ev{font-weight:700;text-align:center;min-width:44px}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}
+.cru{border-radius:10px;padding:10px 14px;font-size:14px;background:#fffbeb;border:1px solid #fde68a;margin:12px 0}.cru.ok{background:#ecfdf5;border-color:#a7f3d0}.cru:empty{display:none}
 .pasos{margin:0 0 8px 20px;padding:0}.pasos li{margin:6px 0}
 .ab{display:flex;gap:10px}.ab button{flex:1;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--mut)}.ab button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .des{border:2px solid var(--ink);border-radius:14px;padding:16px;margin:18px 0}.des h3{margin:10px 0 4px;font-size:19px}
@@ -163,16 +165,18 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <p class="time">09:55 a 10:31 · 36 minutos · Ejercicio 3. Demostrar las competencias</p>
 <p>En <strong>parejas</strong>. Cada uno resuelve <strong>9 desafíos cortos, uno por competencia</strong>. Los tuyos son distintos a los de tu compañero, así nadie llega con la respuesta escuchada.</p>
 <h3>Cómo se juega</h3>
-<ol class="pasos"><li>Elijan: uno es <strong>Agente A</strong> y el otro, <strong>Agente B</strong>.</li><li>Cada uno lo marca acá abajo, en su propio celular, y escribe quién lo va a evaluar.</li><li><strong>Intercambien los celulares.</strong> Vos tenés el de tu compañero y él, el tuyo.</li><li>Leele el desafío en voz alta y hacé el papel que te indica. Tiene <strong>un minuto y medio</strong> para resolverlo hablando, como si fuera real.</li><li>Marcá lo que hizo. Cada punto logrado suma 1. Después te toca a vos con tu desafío.</li></ol>
-<h3>Antes de intercambiar los celulares</h3>
+<ol class="pasos"><li>Cada uno usa <strong>su propio dispositivo</strong>. Elegí a tu compañero y marcá si sos <strong>Agente A</strong> o <strong>Agente B</strong>. Tu compañero hace lo mismo y te elige a vos.</li><li>En tu pantalla vas a ver los desafíos <strong>de tu compañero</strong>. Leéselos en voz alta y hacé el papel que te indica.</li><li>Tiene <strong>un minuto y medio</strong> para resolverlo hablando, como si fuera real.</li><li>Marcá lo que hizo. Cada punto logrado suma 1. Después tu compañero te lee el tuyo y te evalúa a vos.</li></ol>
+<h3>Mi pareja</h3>
+<label class="f" for="pareja">¿A quién vas a evaluar?</label>
+<select id="pareja"></select>
+<p class="small muted" style="margin:6px 0 0">¿No aparece? Pedile que escriba su nombre en el bloque Inicio. <button type="button" class="lnk" id="refr">Actualizar lista</button></p>
 <label class="f">Yo soy</label>
 <div class="ab"><button type="button" data-set="A">Agente A</button><button type="button" data-set="B">Agente B</button></div>
-<label class="f" for="evaluador">¿Quién te evalúa?</label>
-<input type="text" id="evaluador" placeholder="Nombre de tu compañero">
+<p id="cruce" class="cru"></p>
 <div id="desafio"></div>
-<h3>Puntajes prácticos</h3>
+<h3 id="tPracT">Puntajes que pusiste</h3>
 <table id="tPrac"></table>
-<p class="small muted">Se completa sola con lo que marca tu compañero. Al terminar, devuelvan los celulares y cuéntense una cosa que el otro hizo muy bien y una para mejorar.</p>
+<p class="small muted">Tus propios puntajes, los que te pone tu compañero, los ves en el Bloque 5. Al terminar, cuéntense una cosa que el otro hizo muy bien y una para mejorar.</p>
 <div class="nav2"><button class="btn sec" data-go="3">← Atrás</button><button class="btn" data-go="5">Siguiente →</button></div>
 </div>
 </section>
@@ -185,7 +189,8 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <p>Con la guía del entrenador, poné de <strong>0 a 2 puntos</strong> a cada respuesta. Los puntos se suman solos.</p>
 <div id="corr"></div>
 <h3>2. Mis puntajes finales</h3>
-<p>Esta tabla se completa sola: la evaluación <strong>teórica</strong> sale de la corrección de arriba y la <strong>práctica</strong>, de los puntajes que te puso tu compañero en el Bloque 4. La nota final se compone de <strong>40 % conocimientos aplicados</strong> y <strong>60 % desempeño práctico</strong>.</p>
+<p>Esta tabla se completa sola: la evaluación <strong>teórica</strong> sale de la corrección de arriba y la <strong>práctica</strong>, de los puntajes que te pone tu compañero desde su dispositivo. La nota final se compone de <strong>40 % conocimientos aplicados</strong> y <strong>60 % desempeño práctico</strong>.</p>
+<p id="recib" class="cru"></p>
 <table id="tDiag"></table>
 <p id="notaProm" class="small" style="margin-top:10px"></p>
 <h3>Interpretación</h3>
@@ -245,11 +250,11 @@ var DES={"A": [["Una señal en un cumpleaños", "Estás en un cumpleaños. Un co
 var CIERRE=["¿Por qué destinaste más tiempo a determinadas áreas?","¿Qué competencias específicas necesitás trabajar dentro de ellas?","¿Qué entrenamiento de 2026 repetirías, pero con un mayor nivel de dificultad?","¿Qué temática nueva debería incorporarse en 2027?","¿En qué competencia podrías aportar conocimiento y experiencia para ayudar a otros agentes?"];
 
 var KEY="properfy_auditoria_2026_v2";
-function nueva(){return {id:"A"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nombre:"",experiencia:"",ini:fill(9,null),hoy:fill(9,null),b2:fill(4,""),casos:fill(18,""),corr:fill(18,null),set:"",chk:fill(36,0),des:0,evaluador:"",conoc:fill(9,null),prac:fill(9,null),dist:fill(10,0),cierre:fill(5,""),finalizado:false,paso:0};}
+function nueva(){return {id:"A"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nombre:"",experiencia:"",ini:fill(9,null),hoy:fill(9,null),b2:fill(4,""),casos:fill(18,""),corr:fill(18,null),set:"",chk:fill(36,0),des:0,pareja:"",parejaNom:"",evp:fill(9,null),evaluador:"",conoc:fill(9,null),prac:fill(9,null),dist:fill(10,0),cierre:fill(5,""),finalizado:false,paso:0};}
 function fill(n,v){var a=[];for(var i=0;i<n;i++)a.push(v);return a;}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||nueva();}catch(e){S=nueva();}
-if(!S.chk){S.set="";S.chk=fill(36,0);S.des=0;S.prac=fill(9,null);S.finalizado=false;}
+if(!S.evp){S.set="";S.chk=fill(36,0);S.des=0;S.pareja="";S.parejaNom="";S.evp=fill(9,null);S.prac=fill(9,null);S.evaluador="";S.finalizado=false;}
 function local(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function $(id){return document.getElementById(id);}
@@ -257,7 +262,7 @@ function $(id){return document.getElementById(id);}
 /* --- navegación --- */
 var secs=document.querySelectorAll("section");
 function tabs(){var nv=document.querySelector("nav"),sl=nv.scrollLeft;var h="";for(var i=0;i<secs.length;i++)h+="<button data-go='"+i+"' class='"+(i===S.paso?"on ":"")+(completo(i)?"ok":"")+"'>"+secs[i].getAttribute("data-t")+"</button>";$("tabs").innerHTML=h;nv.scrollLeft=sl;var on=$("tabs").querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
-function ir(i){S.paso=i;for(var k=0;k<secs.length;k++)secs[k].classList.toggle("on",k===i);if(i===4)renderDes();if(i===5)renderCorr();tabs();local();window.scrollTo(0,0);}
+function ir(i){S.paso=i;for(var k=0;k<secs.length;k++)secs[k].classList.toggle("on",k===i);if(i===4)renderDes();if(i===5)renderCorr();if(i===4||i===5)consultar();tabs();local();window.scrollTo(0,0);}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){ir(Number(b.getAttribute("data-go")));}});
 function lleno(v){return v!==null&&v!==undefined&&String(v).trim()!=="";}
 function completo(i){
@@ -265,8 +270,8 @@ function completo(i){
  if(i===1)return true;
  if(i===2)return S.ini.every(lleno)&&S.hoy.every(lleno)&&S.b2.every(lleno);
  if(i===3)return S.casos.every(lleno);
- if(i===4)return S.prac.every(lleno);
- if(i===5)return S.conoc.every(lleno);
+ if(i===4)return S.evp.every(lleno);
+ if(i===5)return S.conoc.every(lleno)&&S.prac.every(lleno);
  if(i===6)return suma()===100&&S.cierre.every(lleno);
  return false;}
 
@@ -277,13 +282,12 @@ document.addEventListener("click",function(e){var b=e.target.closest(".sc button
 /* --- textos --- */
 function area(campo,i,preg,ph){return "<label class='f'>"+preg+"</label><textarea data-c='"+campo+"' data-i='"+i+"' placeholder='"+(ph||"Tu respuesta")+"'>"+esc(S[campo][i])+"</textarea>";}
 document.addEventListener("input",function(e){var t=e.target;if(t.matches("textarea[data-c]")){S[t.getAttribute("data-c")][Number(t.getAttribute("data-i"))]=t.value;cambio();}
- if(t.id==="nombre"){S.nombre=t.value;cambio();}
- if(t.id==="evaluador"){S.evaluador=t.value;cambio();}});
-document.addEventListener("change",function(e){if(e.target.id==="exp"){S.experiencia=e.target.value;cambio();}});
+ if(t.id==="nombre"){S.nombre=t.value;cambio();}});
+document.addEventListener("change",function(e){if(e.target.id==="exp"){S.experiencia=e.target.value;cambio();}if(e.target.id==="pareja")elegir(e.target);});
 
 /* --- render --- */
 function render(){
- $("nombre").value=S.nombre;$("exp").value=S.experiencia;$("evaluador").value=S.evaluador;
+ $("nombre").value=S.nombre;$("exp").value=S.experiencia;
  var h="";HORAS.forEach(function(x){h+="<div class='bar'><span>"+x[0]+"</span><div class='t'><i style='width:"+(x[1]/18*100)+"%'></i></div><b>"+x[1]+" h</b></div>";});$("bars").innerHTML=h;
  h="";MAPA.forEach(function(m){h+="<details><summary>"+m[0]+"</summary><ul>"+m[1].map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>";});$("mapa").innerHTML=h;
  h="<tr><th>Competencia</th><th>Inicio</th><th>Hoy</th><th>Evol.</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td>"+escala("ini",i)+"</td><td>"+escala("hoy",i)+"</td><td class='ev' id='ev"+i+"'>–</td></tr>";});$("tEvol").innerHTML=h;
@@ -303,31 +307,64 @@ function parar(){clearInterval(reloj);reloj=null;seg=90;}
 function puntos(i){return S.chk.slice(i*4,i*4+4).reduce(function(s,x){return s+(x?1:0);},0);}
 function mmss(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
 function txtOk(i){return "Confirmar "+puntos(i)+" de 4"+(i<8?" y seguir →":" y terminar");}
-function tablaPrac(){$("tPrac").innerHTML="<tr><th>Competencia</th><th>Puntaje /4</th></tr>"+AREAS.map(function(a,i){return "<tr><td>"+a+"</td><td><strong>"+(S.prac[i]==null?"–":S.prac[i])+"</strong></td></tr>";}).join("");}
-function renderDes(){parar();tablaPrac();
+function tablaPrac(){$("tPracT").textContent=S.pareja?"Puntajes que le pusiste a "+S.parejaNom:"Puntajes que pusiste";$("tPrac").innerHTML="<tr><th>Competencia</th><th>Puntaje /4</th></tr>"+AREAS.map(function(a,i){return "<tr><td>"+a+"</td><td><strong>"+(S.evp[i]==null?"–":S.evp[i])+"</strong></td></tr>";}).join("");}
+var LISTA=[],CRUCES=[],consultando=false,pendMatriz=false;
+function borrarEval(){S.chk=fill(36,0);S.evp=fill(9,null);S.des=0;}
+function elegir(sel){if(sel.value===S.pareja)return;
+ if(S.evp.some(lleno)&&!confirm("Si cambiás de compañero se borran los puntajes que le pusiste a "+S.parejaNom+". ¿Seguro?")){sel.value=S.pareja;return;}
+ borrarEval();S.pareja=sel.value;S.parejaNom="";LISTA.forEach(function(x){if(x.id===S.pareja)S.parejaNom=x.n;});renderDes();cambio();}
+function renderPareja(){var h="<option value=''>Elegí a tu compañero</option>",esta=false;
+ var otros=LISTA.filter(function(x){return x.id!==S.id;}).sort(function(a,b){return a.n.localeCompare(b.n);});
+ otros.forEach(function(x){if(x.id===S.pareja)esta=true;var rep=otros.filter(function(y){return y.n.toLowerCase()===x.n.toLowerCase();}).length>1;h+="<option value='"+esc(x.id)+"'>"+esc(x.n)+(rep?" ("+esc(x.id.slice(-3))+")":"")+"</option>";});
+ if(S.pareja&&!esta)h+="<option value='"+esc(S.pareja)+"'>"+esc(S.parejaNom)+"</option>";
+ var s=$("pareja");if(s.getAttribute("data-h")!==h){s.innerHTML=h;s.setAttribute("data-h",h);}s.value=S.pareja;}
+function deEl(){return CRUCES.filter(function(x){return x.e===S.pareja;})[0];}
+function mismoRol(){var o=deEl();return !!(o&&o.a===S.id&&S.set&&o.rol===S.set);}
+function renderCruce(){var c=$("cruce"),t="",ok=false,o=deEl();
+ if(!S.pareja)t="Elegí a tu compañero de la lista.";
+ else if(!S.set)t="Marcá si sos Agente A o Agente B.";
+ else if(!o)t="Esperando a que "+S.parejaNom+" te elija en su pantalla. Se actualiza solo.";
+ else if(o.a!==S.id)t="Atención: "+S.parejaNom+" eligió a otra persona. Pónganse de acuerdo.";
+ else if(o.rol===S.set)t="Los dos marcaron Agente "+S.set+". Uno de los dos tiene que cambiar.";
+ else{ok=true;t="✓ Pareja confirmada: vos sos Agente "+S.set+" y "+S.parejaNom+" es Agente "+o.rol+".";}
+ c.textContent=t;c.className="cru"+(ok?" ok":"");}
+function renderRecib(){var n=S.prac.filter(lleno).length,q=S.evaluador||S.parejaNom||"tu compañero",c=$("recib");
+ c.textContent=n===9?"✓ Ya llegaron los 9 puntajes que te puso "+q+".":"Puntajes prácticos recibidos de "+q+": "+n+" de 9. Se actualiza solo a medida que te evalúa.";c.className="cru"+(n===9?" ok":"");}
+function consultar(){if(consultando||!lleno(S.nombre))return;consultando=true;
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"estado",id:S.id})})
+ .then(function(r){return r.json();}).then(function(r){consultando=false;if(!r||!r.ok||!r.lista)return;pendMatriz=false;LISTA=r.lista;CRUCES=r.cruces;
+  var antes=mismoRol.ult,cambioPrac=JSON.stringify(S.prac)!==JSON.stringify(r.prac);S.prac=r.prac;S.evaluador=r.evaluador;
+  if(!S.pareja){var m=CRUCES.filter(function(x){return x.a===S.id&&x.e!==S.id;});if(m.length===1){S.pareja=m[0].e;S.parejaNom=m[0].n;S.set=m[0].rol==="A"?"B":"A";borrarEval();renderDes();cambio();}}
+  renderPareja();renderCruce();if(antes!==mismoRol())renderDes();
+  if(cambioPrac){calc();tabs();}renderRecib();local();})
+ .catch(function(){consultando=false;});}
+setInterval(function(){if(!document.hidden&&(S.paso===4||S.paso===5||pendMatriz))consultar();},10000);
+$("refr").onclick=function(){consultar();};
+function renderDes(){parar();tablaPrac();renderPareja();renderCruce();mismoRol.ult=mismoRol();
  var ab=document.querySelectorAll("[data-set]");for(var k=0;k<ab.length;k++)ab[k].classList.toggle("on",ab[k].getAttribute("data-set")===S.set);
- if(!S.set){$("desafio").innerHTML="<p class='note' style='margin-top:16px'>Elegí Agente A o Agente B para ver los desafíos.</p>";return;}
- var i=S.des,d=DES[S.set][i],h="<div class='des'><div class='aviso'>Esta parte la maneja quien evalúa. Resuelve: "+(lleno(S.nombre)?esc(S.nombre):"tu compañero")+" (Agente "+S.set+")</div><div class='dots'>";
- for(var k=0;k<9;k++)h+="<button type='button' data-des='"+k+"' aria-label='Desafío "+(k+1)+"' class='"+(k===i?"on":(S.prac[k]!=null?"ok":""))+"'>"+(k+1)+"</button>";
- h+="</div><span class='tag'>"+AREAS[i]+"</span><h3>"+(i+1)+". "+d[0]+"</h3><p class='small muted'>En este desafío empieza el Agente "+(i%2?"B":"A")+".</p>";
- h+="<div class='eti'>Leele en voz alta</div><p>"+d[1]+"</p><p style='margin-top:6px'><strong>Tu tarea: </strong>"+d[2]+"</p>";
+ if(!S.set||!S.pareja||mismoRol()){$("desafio").innerHTML="";return;}
+ var otro=S.set==="A"?"B":"A",i=S.des,d=DES[otro][i],nom=esc(S.parejaNom),h="<div class='des'><div class='aviso'>Estás evaluando a "+nom+" (Agente "+otro+")</div><div class='dots'>";
+ for(var k=0;k<9;k++)h+="<button type='button' data-des='"+k+"' aria-label='Desafío "+(k+1)+"' class='"+(k===i?"on":(S.evp[k]!=null?"ok":""))+"'>"+(k+1)+"</button>";
+ var ini=i%2?"B":"A";
+ h+="</div><span class='tag'>"+AREAS[i]+"</span><h3>"+(i+1)+". "+d[0]+"</h3><p class='small muted'>"+(ini===otro?"En este número, primero resuelve "+nom+" y después vos.":"En este número, primero resolvés vos y después "+nom+".")+"</p>";
+ h+="<div class='eti'>Leele en voz alta a "+nom+"</div><p>"+d[1]+"</p><p style='margin-top:6px'><strong>Tu tarea: </strong>"+d[2]+"</p>";
  h+="<div class='eti'>Vos hacés de "+d[3]+" y decís</div><div class='quote'>«"+d[4]+"»</div>";
  h+="<div class='eti'>Solo para vos, no lo leas en voz alta</div><p>"+d[5]+"</p>";
  h+="<button type='button' class='btn sec reloj' id='reloj'>Iniciar reloj · 1:30</button>";
- h+="<div class='eti'>Marcá solo lo que hizo</div>"+d[6].map(function(c,k){return "<label class='chk'><input type='checkbox' data-k='"+(i*4+k)+"' "+(S.chk[i*4+k]?"checked":"")+"><span>"+c+"</span></label>";}).join("");
+ h+="<div class='eti'>Marcá solo lo que hizo "+nom+"</div>"+d[6].map(function(c,k){return "<label class='chk'><input type='checkbox' data-k='"+(i*4+k)+"' "+(S.chk[i*4+k]?"checked":"")+"><span>"+c+"</span></label>";}).join("");
  h+="<button type='button' class='btn ac' id='okDes'>"+txtOk(i)+"</button></div>";
  $("desafio").innerHTML=h;}
 function verDes(){var d=document.querySelector(".des");if(d)window.scrollTo(0,d.getBoundingClientRect().top+window.pageYOffset-60);}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.hasAttribute("data-set")){var n=b.getAttribute("data-set");if(n===S.set)return;
-  if(S.prac.some(lleno)&&!confirm("Si cambiás de agente se borran los puntajes prácticos cargados. ¿Seguro?"))return;
-  S.set=n;S.chk=fill(36,0);S.prac=fill(9,null);S.des=0;renderDes();calc();cambio();}
+  if(S.evp.some(lleno)&&!confirm("Si cambiás de rol se borran los puntajes que pusiste. ¿Seguro?"))return;
+  S.set=n;borrarEval();renderDes();cambio();}
  else if(b.hasAttribute("data-des")){S.des=Number(b.getAttribute("data-des"));renderDes();verDes();local();}
  else if(b.id==="reloj"){if(reloj){parar();b.textContent="Iniciar reloj · 1:30";return;}seg=90;b.textContent="1:30 · tocá para reiniciar";
   reloj=setInterval(function(){seg--;var r=$("reloj");if(!r){parar();return;}if(seg<=0){parar();r.textContent="¡Tiempo! Marcá lo que hizo";if(navigator.vibrate)navigator.vibrate(400);return;}r.textContent=mmss(seg)+" · tocá para reiniciar";},1000);}
- else if(b.id==="okDes"){S.prac[S.des]=puntos(S.des);if(S.des<8){S.des++;renderDes();verDes();}else{renderDes();$("tPrac").scrollIntoView({block:"center"});}calc();cambio();}});
-document.addEventListener("change",function(e){if(!e.target.matches("[data-k]"))return;var k=Number(e.target.getAttribute("data-k")),i=Math.floor(k/4);S.chk[k]=e.target.checked?1:0;$("okDes").textContent=txtOk(i);if(S.prac[i]!=null){S.prac[i]=puntos(i);tablaPrac();calc();}cambio();});
-function renderCorr(){$("corr").innerHTML=CASOS.map(function(c,i){return "<details class='cor'><summary>"+c[0]+" <span class='tag' id='cs"+i+"'></span></summary>"+[0,1].map(function(k){var j=i*2+k,t=S.casos[j];return "<p class='small' style='margin:12px 0 4px'><strong>"+c[3][k]+"</strong></p><div class='resp'>"+(lleno(t)?esc(t):"Sin respuesta")+"</div>"+escala("corr",j,2);}).join("")+"</details>";}).join("");calc();}
+ else if(b.id==="okDes"){S.evp[S.des]=puntos(S.des);if(S.des<8){S.des++;renderDes();verDes();}else{renderDes();$("tPrac").scrollIntoView({block:"center"});}cambio();enviar();}});
+document.addEventListener("change",function(e){if(!e.target.matches("[data-k]"))return;var k=Number(e.target.getAttribute("data-k")),i=Math.floor(k/4);S.chk[k]=e.target.checked?1:0;$("okDes").textContent=txtOk(i);if(S.evp[i]!=null){S.evp[i]=puntos(i);tablaPrac();}cambio();});
+function renderCorr(){$("corr").innerHTML=CASOS.map(function(c,i){return "<details class='cor'><summary>"+c[0]+" <span class='tag' id='cs"+i+"'></span></summary>"+[0,1].map(function(k){var j=i*2+k,t=S.casos[j];return "<p class='small' style='margin:12px 0 4px'><strong>"+c[3][k]+"</strong></p><div class='resp'>"+(lleno(t)?esc(t):"Sin respuesta")+"</div>"+escala("corr",j,2);}).join("")+"</details>";}).join("");calc();renderRecib();}
 function sumaDe(a){var s=0,n=0;a.forEach(function(x){if(x!=null){s+=x;n++;}});return n?s:null;}
 function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",");}
 function nota(i){return (S.conoc[i]==null||S.prac[i]==null)?null:Math.round((S.conoc[i]*0.4+S.prac[i]*0.6)*25)/10;}
@@ -349,14 +386,14 @@ $("reset").onclick=function(){S.dist=fill(10,0);renderDist();cambio();};
 /* --- guardado --- */
 var timer=null,enviando=false,pendiente=false;
 function estado(t,c){var s=$("st");s.textContent=t;s.className=c||"";}
-function cambio(){local();tabs();if(!lleno(S.nombre)){estado("Escribí tu nombre para empezar a guardar.");return;}estado("Cambios sin guardar…");clearTimeout(timer);timer=setTimeout(enviar,2500);}
+function cambio(){local();tabs();if(!lleno(S.nombre)){estado("Escribí tu nombre para empezar a guardar.");return;}estado("Cambios sin guardar…");clearTimeout(timer);timer=setTimeout(enviar,4000);}
 function enviar(){clearTimeout(timer);if(!lleno(S.nombre)){estado("Escribí tu nombre (bloque Inicio) para guardar.","err");ir(0);return;}
  if(enviando){pendiente=true;return;}enviando=true;estado("Guardando…");
- fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},S,{evaluador:S.evaluador+(S.set?" (resolvió desafíos "+S.set+")":"")}))})
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(S)})
  .then(function(r){return r.json();})
- .then(function(r){enviando=false;if(!r||!r.ok){fallo(r&&r.error);return;}estado("Guardado en la planilla ✓ "+r.hora,"ok");if(pendiente){pendiente=false;enviar();}})
+ .then(function(r){enviando=false;if(!r||!r.ok){fallo(r&&r.error);return;}estado("Guardado en la planilla ✓ "+r.hora,"ok");if(r.pend)setTimeout(function(){pendMatriz=true;},15000);if(pendiente){pendiente=false;enviar();}})
  .catch(function(err){enviando=false;fallo(err&&err.message);});}
-function fallo(m){estado("No se pudo guardar ("+(m||"sin conexión")+"). Reintentando…","err");setTimeout(enviar,6000);}
+function fallo(m){estado("No se pudo guardar ("+(m||"sin conexión")+"). Reintentando…","err");clearTimeout(timer);timer=setTimeout(enviar,5000+Math.random()*4000);}
 $("saveNow").onclick=enviar;
 $("fin").onclick=function(){var falt=[];for(var i=0;i<secs.length;i++)if(!completo(i))falt.push(secs[i].getAttribute("data-t"));
  if(falt.length&&!confirm("Te faltan completar: "+falt.join(", ")+". ¿Querés enviar igual?")){$("faltan").textContent="Pendiente: "+falt.join(" · ");return;}
