@@ -48,6 +48,8 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .sc button{width:36px;height:36px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--mut)}
 .sc button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .ev{font-weight:700;text-align:center;min-width:44px}
+.tot td{font-weight:700;background:var(--bg);white-space:nowrap}#tDiag th:nth-child(n+2):nth-child(-n+4){text-align:center}
+.resp{background:var(--bg);border-radius:8px;padding:8px 12px;margin:0 0 8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .pos{color:var(--ac)} .neg{color:#dc2626}
 .case{border-left:4px solid var(--ac);padding-left:14px;margin:22px 0}
 .quote{background:var(--bg);border-radius:10px;padding:10px 14px;font-style:italic;margin:8px 0}
@@ -167,8 +169,12 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <div class="card">
 <h2>Bloque 5 — Consolidación del diagnóstico</h2>
 <p class="time">10:31 a 10:43 · 12 minutos · Ejercicio 4. Mi perfil profesional actual</p>
-<p>Se corrige el test de conocimientos. Cargá tu puntaje de conocimiento (0 a 4) por área. El puntaje práctico viene del Bloque 4. La nota final se compone de <strong>40 % conocimientos aplicados</strong> y <strong>60 % desempeño práctico</strong>.</p>
-<table id="tDiag"><tr><th>Área</th><th>Conocimiento</th><th class="hide-m">Práctica</th><th>Nota /10</th><th class="hide-m">Diagnóstico</th></tr></table>
+<h3>1. Corrección del test teórico</h3>
+<p>Con la guía del entrenador, poné de <strong>0 a 2 puntos</strong> a cada respuesta. Los puntos se suman solos.</p>
+<div id="corr"></div>
+<h3>2. Mis puntajes finales</h3>
+<p>Esta tabla se completa sola: la evaluación <strong>teórica</strong> sale de la corrección de arriba y la <strong>práctica</strong>, de los puntajes que te puso tu compañero en el Bloque 4. La nota final se compone de <strong>40 % conocimientos aplicados</strong> y <strong>60 % desempeño práctico</strong>.</p>
+<table id="tDiag"></table>
 <p id="notaProm" class="small" style="margin-top:10px"></p>
 <h3>Interpretación</h3>
 <table class="small"><tr><td><span class="dx d0">0 a 3,9</span></td><td>Necesita desarrollar la competencia.</td></tr><tr><td><span class="dx d1">4 a 6,9</span></td><td>Necesita fortalecerla mediante entrenamiento.</td></tr><tr><td><span class="dx d2">7 a 8,9</span></td><td>Buen dominio, con oportunidades de perfeccionamiento.</td></tr><tr><td><span class="dx d3">9 a 10</span></td><td>Dominio demostrado durante la evaluación.</td></tr></table>
@@ -230,8 +236,8 @@ var ESC=[
 var ESC_AREA=["A","A","B","B","C","B","A","C","C"];
 var CIERRE=["¿Por qué destinaste más tiempo a determinadas áreas?","¿Qué competencias específicas necesitás trabajar dentro de ellas?","¿Qué entrenamiento de 2026 repetirías, pero con un mayor nivel de dificultad?","¿Qué temática nueva debería incorporarse en 2027?","¿En qué competencia podrías aportar conocimiento y experiencia para ayudar a otros agentes?"];
 
-var KEY="properfy_auditoria_2026_v1";
-function nueva(){return {id:"A"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nombre:"",experiencia:"",ini:fill(9,null),hoy:fill(9,null),b2:fill(4,""),casos:fill(18,""),evaluador:"",conoc:fill(9,null),prac:fill(9,null),dist:fill(10,0),cierre:fill(5,""),finalizado:false,paso:0};}
+var KEY="properfy_auditoria_2026_v2";
+function nueva(){return {id:"A"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nombre:"",experiencia:"",ini:fill(9,null),hoy:fill(9,null),b2:fill(4,""),casos:fill(18,""),corr:fill(18,null),evaluador:"",conoc:fill(9,null),prac:fill(9,null),dist:fill(10,0),cierre:fill(5,""),finalizado:false,paso:0};}
 function fill(n,v){var a=[];for(var i=0;i<n;i++)a.push(v);return a;}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||nueva();}catch(e){S=nueva();}
@@ -242,7 +248,7 @@ function $(id){return document.getElementById(id);}
 /* --- navegación --- */
 var secs=document.querySelectorAll("section");
 function tabs(){var nv=document.querySelector("nav"),sl=nv.scrollLeft;var h="";for(var i=0;i<secs.length;i++)h+="<button data-go='"+i+"' class='"+(i===S.paso?"on ":"")+(completo(i)?"ok":"")+"'>"+secs[i].getAttribute("data-t")+"</button>";$("tabs").innerHTML=h;nv.scrollLeft=sl;var on=$("tabs").querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
-function ir(i){S.paso=i;for(var k=0;k<secs.length;k++)secs[k].classList.toggle("on",k===i);tabs();local();window.scrollTo(0,0);}
+function ir(i){S.paso=i;for(var k=0;k<secs.length;k++)secs[k].classList.toggle("on",k===i);if(i===5)renderCorr();tabs();local();window.scrollTo(0,0);}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b){ir(Number(b.getAttribute("data-go")));}});
 function lleno(v){return v!==null&&v!==undefined&&String(v).trim()!=="";}
 function completo(i){
@@ -256,7 +262,7 @@ function completo(i){
  return false;}
 
 /* --- escala 0-4 --- */
-function escala(campo,i){var h="<div class='sc' data-c='"+campo+"' data-i='"+i+"'>";for(var v=0;v<=4;v++)h+="<button type='button' data-v='"+v+"' class='"+(S[campo][i]===v?"on":"")+"' aria-label='"+v+"'>"+v+"</button>";return h+"</div>";}
+function escala(campo,i,max){if(max==null)max=4;var h="<div class='sc' data-c='"+campo+"' data-i='"+i+"'>";for(var v=0;v<=max;v++)h+="<button type='button' data-v='"+v+"' class='"+(S[campo][i]===v?"on":"")+"' aria-label='"+v+"'>"+v+"</button>";return h+"</div>";}
 document.addEventListener("click",function(e){var b=e.target.closest(".sc button");if(!b)return;var w=b.parentNode,c=w.getAttribute("data-c"),i=Number(w.getAttribute("data-i")),v=Number(b.getAttribute("data-v"));S[c][i]=(S[c][i]===v?null:v);var all=document.querySelectorAll(".sc[data-c='"+c+"'][data-i='"+i+"'] button");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",S[c][i]===Number(all[k].getAttribute("data-v")));calc();cambio();});
 
 /* --- textos --- */
@@ -276,18 +282,22 @@ function render(){
  $("casos").innerHTML=CASOS.map(function(c,i){return "<div class='case'><h3>"+c[0]+"</h3><div>"+c[1]+"</div>"+(c[2]?"<div class='quote'>"+c[2]+"</div>":"")+area("casos",i*2,c[3][0])+area("casos",i*2+1,c[3][1])+"</div>";}).join("");
  $("escenarios").innerHTML=ESC.map(function(s){return "<div class='scen'><h3 style='margin-top:0'>"+s[0]+"</h3><span class='tag'>"+s[1]+"</span><p>"+s[2]+"</p><p><strong>"+s[3]+"</strong></p><table class='small'><tr><th>Competencia</th><th>¿Qué se evaluará?</th></tr>"+s[4].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("")+"</table></div>";}).join("");
  h="<tr><th>Competencia</th><th class='hide-m'>Escenario</th><th>Puntaje práctico</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td class='hide-m'>"+ESC_AREA[i]+"</td><td>"+escala("prac",i)+"</td></tr>";});$("tPrac").innerHTML=h;
- h="<tr><th>Área</th><th>Conocimiento</th><th class='hide-m'>Práctica</th><th>Nota /10</th><th class='hide-m'>Diagnóstico</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td>"+escala("conoc",i)+"</td><td class='hide-m ev' id='pr"+i+"'>–</td><td class='ev' id='nt"+i+"'>–</td><td class='hide-m' id='dg"+i+"'></td></tr>";});$("tDiag").innerHTML=h;
+ h="<tr><th>Área</th><th>Teórica /4</th><th>Práctica /4</th><th>Nota /10</th><th class='hide-m'>Diagnóstico</th></tr>";AREAS.forEach(function(a,i){h+="<tr><td>"+a+"</td><td class='ev' id='co"+i+"'>–</td><td class='ev' id='pr"+i+"'>–</td><td class='ev' id='nt"+i+"'>–</td><td class='hide-m' id='dg"+i+"'></td></tr>";});h+="<tr class='tot'><td>Total</td><td class='ev' id='coT'>–</td><td class='ev' id='prT'>–</td><td class='ev' id='ntT'>–</td><td class='hide-m' id='dgT'></td></tr>";$("tDiag").innerHTML=h;
  $("cierre").innerHTML=CIERRE.map(function(q,i){return area("cierre",i,(i+1)+". "+q);}).join("");
  renderDist();calc();
  if(S.finalizado)$("done").style.display="block";
  ir(S.paso||0);
 }
+function renderCorr(){$("corr").innerHTML=CASOS.map(function(c,i){return "<details class='cor'><summary>"+c[0]+" <span class='tag' id='cs"+i+"'></span></summary>"+[0,1].map(function(k){var j=i*2+k,t=S.casos[j];return "<p class='small' style='margin:12px 0 4px'><strong>"+c[3][k]+"</strong></p><div class='resp'>"+(lleno(t)?esc(t):"Sin respuesta")+"</div>"+escala("corr",j,2);}).join("")+"</details>";}).join("");calc();}
+function sumaDe(a){var s=0,n=0;a.forEach(function(x){if(x!=null){s+=x;n++;}});return n?s:null;}
 function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",");}
 function nota(i){return (S.conoc[i]==null||S.prac[i]==null)?null:Math.round((S.conoc[i]*0.4+S.prac[i]*0.6)*25)/10;}
 function dx(n){if(n==null)return "";if(n<4)return "<span class='dx d0'>Desarrollar</span>";if(n<7)return "<span class='dx d1'>Fortalecer</span>";if(n<9)return "<span class='dx d2'>Buen dominio</span>";return "<span class='dx d3'>Dominio</span>";}
 function calc(){var tot=0,n=0;
+ for(var j=0;j<9;j++){var p=S.corr[j*2],q=S.corr[j*2+1];S.conoc[j]=(p==null||q==null)?null:p+q;$("co"+j).textContent=S.conoc[j]==null?"–":S.conoc[j];if($("cs"+j))$("cs"+j).textContent=S.conoc[j]==null?"Sin corregir":S.conoc[j]+" / 4";}
  for(var i=0;i<9;i++){var e=$("ev"+i);if(S.ini[i]==null||S.hoy[i]==null){e.textContent="–";e.className="ev";}else{var d=S.hoy[i]-S.ini[i];e.textContent=(d>0?"+":"")+d;e.className="ev "+(d>0?"pos":(d<0?"neg":""));}
   $("pr"+i).textContent=S.prac[i]==null?"–":S.prac[i];var nt=nota(i);$("nt"+i).textContent=nt==null?"–":fmt(nt);$("dg"+i).innerHTML=dx(nt);if(nt!=null){tot+=nt;n++;}}
+ var ct=sumaDe(S.conoc),pt=sumaDe(S.prac);$("coT").textContent=ct==null?"–":ct+" / 36";$("prT").textContent=pt==null?"–":pt+" / 36";$("ntT").textContent=n?fmt(tot/n):"–";$("dgT").innerHTML=n===9?dx(Math.round(tot/n*10)/10):"";
  $("notaProm").innerHTML=n?"Nota promedio: <strong>"+fmt(tot/n)+" / 10</strong> ("+n+" de 9 áreas completas)":"";}
 
 /* --- distribución --- */
