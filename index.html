@@ -335,9 +335,11 @@ function consultar(){if(consultando||!lleno(S.nombre))return;consultando=true;
  .then(function(r){return r.json();}).then(function(r){consultando=false;if(!r||!r.ok||!r.lista)return;pendMatriz=false;LISTA=r.lista;CRUCES=r.cruces;
   var antes=mismoRol.ult,cambioPrac=JSON.stringify(S.prac)!==JSON.stringify(r.prac);S.prac=r.prac;S.evaluador=r.evaluador;
   if(!S.pareja){var m=CRUCES.filter(function(x){return x.a===S.id&&x.e!==S.id;});if(m.length===1){S.pareja=m[0].e;S.parejaNom=m[0].n;S.set=m[0].rol==="A"?"B":"A";borrarEval();renderDes();cambio();}}
-  renderPareja();renderCruce();if(antes!==mismoRol())renderDes();
+  verificar(r.v);renderPareja();renderCruce();if(antes!==mismoRol())renderDes();
   if(cambioPrac){calc();tabs();}renderRecib();local();})
  .catch(function(){consultando=false;});}
+var fallas=0;
+function verificar(v){if(v===undefined||!S.v||enviando||sinEnviar)return;if(String(v)===S.v){fallas=0;return;}fallas++;pendMatriz=true;if(fallas>1){fallas=0;enviar();}}
 setInterval(function(){if(!document.hidden&&(S.paso===4||S.paso===5||pendMatriz))consultar();},10000);
 $("refr").onclick=function(){consultar();};
 function renderDes(){parar();tablaPrac();renderPareja();renderCruce();mismoRol.ult=mismoRol();
@@ -384,11 +386,11 @@ document.addEventListener("click",function(e){var b=e.target.closest("button[dat
 $("reset").onclick=function(){S.dist=fill(10,0);renderDist();cambio();};
 
 /* --- guardado --- */
-var timer=null,enviando=false,pendiente=false;
+var timer=null,sinEnviar=false,enviando=false,pendiente=false;
 function estado(t,c){var s=$("st");s.textContent=t;s.className=c||"";}
-function cambio(){local();tabs();if(!lleno(S.nombre)){estado("Escribí tu nombre para empezar a guardar.");return;}estado("Cambios sin guardar…");clearTimeout(timer);timer=setTimeout(enviar,4000);}
+function cambio(){sinEnviar=true;local();tabs();if(!lleno(S.nombre)){estado("Escribí tu nombre para empezar a guardar.");return;}estado("Cambios sin guardar…");clearTimeout(timer);timer=setTimeout(enviar,4000);}
 function enviar(){clearTimeout(timer);if(!lleno(S.nombre)){estado("Escribí tu nombre (bloque Inicio) para guardar.","err");ir(0);return;}
- if(enviando){pendiente=true;return;}enviando=true;estado("Guardando…");
+ if(enviando){pendiente=true;return;}enviando=true;sinEnviar=false;S.v=String(Date.now());local();estado("Guardando…");
  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(S)})
  .then(function(r){return r.json();})
  .then(function(r){enviando=false;if(!r||!r.ok){fallo(r&&r.error);return;}estado("Guardado en la planilla ✓ "+r.hora,"ok");if(r.pend)setTimeout(function(){pendMatriz=true;},15000);if(pendiente){pendiente=false;enviar();}})
